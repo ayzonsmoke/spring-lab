@@ -1,6 +1,12 @@
 # Spring Lab
 
-An independent interactive revision lab for AQA A-level Physics 7408. Open index.html in a modern browser. No build, account, tracking or internet connection is required for the simulation. Export CSV before reloading because readings are held in memory.
+**[Open Spring Lab](https://ayzonsmoke.github.io/spring-lab/)**
+
+Explore how mass and stiffness affect a spring’s extension, stored energy and oscillation period. This independent revision lab follows AQA A-level Physics 7408.
+
+To use the simulation offline, download `index.html` and open it in a modern browser. No build or account is required.
+
+**Save your readings before reloading.** Use the CSV button in the Lab notebook to export each dataset. Reloading clears the readings.
 
 ## Publish on GitHub Pages
 
