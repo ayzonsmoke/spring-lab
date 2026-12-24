@@ -21,6 +21,21 @@ To use the simulation offline, download `index.html` and open it in a modern bro
 3. Keep amplitude at 10 mm and stiffness at 30 N/m. Collect three timings at each of 100, 200, 300, 400 and 500 g. Use real timings to study scatter. Model readings are deterministic and repeated clicks give identical results. The expected slope is 1.316 s²/kg. Compare k from both experiments using 100 × |estimate − set value| / set value.
 4. Export each dataset separately. Calculate means and uncertainties externally. The app fits all current-stiffness readings by ordinary least squares with a free intercept, including any mixture of entered and model timings. Undo removes the most recent table row. Reset settings preserves readings.
 
+### Timing a real spring
+
+Start the stopwatch as the mass passes equilibrium. Count that crossing as zero. Stop at the tenth return through equilibrium in the same direction.
+
+Timing 10 oscillations reduces the percentage uncertainty caused by human reaction time. If the total time is 6.0 s, the period is **T = 6.0 ÷ 10 = 0.60 s**.
+
+Suppose the uncertainty in each stopwatch measurement is ±0.2 s. How much does timing ten cycles help?
+
+| Cycles timed | Elapsed time | Uncertainty in one period | Percentage uncertainty |
+| --- | --- | --- | --- |
+| 1 | 0.6 s | ±0.2 s | 33% |
+| 10 | 6.0 s | ±0.02 s | 3.3% |
+
+The same start and stop uncertainty is spread over ten cycles. Repeat the measurement three times and compare the periods before calculating the mean.
+
 ## Scope and sources
 
 - [AQA mechanics and materials §3.4](https://www.aqa.org.uk/subjects/physics/a-level/physics-7408/specification/subject-content/mechanics-and-materials) informs the force law, work graph and discussion of elastic behaviour.
