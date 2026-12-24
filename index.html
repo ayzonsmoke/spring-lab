@@ -136,6 +136,7 @@ $('csv').onclick=()=>{
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+[heads[page],...rows[page]].map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}));a.download=page?'periods.csv':'extensions.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 const quiz=[
+['A mass completes 10 oscillations in 6.0 s. What is its period?',['1.67 s','6.0 s','0.60 s'],2,'The period is the time for one complete oscillation. Timing 10 oscillations reduces the percentage uncertainty caused by human reaction time because the same start and stop uncertainty is a smaller fraction of a longer time. Divide by 10 to find the period, T = 6.0 ÷ 10 = 0.60 s.'],
 ['A 3 N force extends a spring by 60 mm. Find k.',['0.05 N/m','50 N/m','180 N/m'],1,'Convert 60 mm to 0.060 m. Divide 3 N by 0.060 m.'],
 ['How much energy is stored at that extension?',['0.090 J','0.180 J','90 J'],0,'The area is ½ × 3 × 0.060 = 0.090 J.'],
 ['Mass quadruples at fixed k. What happens to T?',['Unchanged','Quadruples','Doubles'],2,'T scales with the square root of mass.'],
