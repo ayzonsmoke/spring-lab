@@ -126,7 +126,8 @@ $('formula').textContent=sh?['x = A cos(ωt)','v = −Aω sin(ωt)','a = −ω²
 $('explain').textContent=sh?'Down is positive. The vertical marker repeats every two periods. '+(energy?'Combined potential and kinetic energy total '+f(E*1000,2)+' mJ.':'Displacement is measured from equilibrium. Angular frequency ω = '+f(w,2)+' rad/s.'):rp?'The gradient has units s²/kg. Divide 4π² by the gradient to estimate k.':'The slope is stiffness. The shaded triangle gives the work done stretching the spring slowly. At rest, the upward force balances mg.'
 $('challenge').textContent=sh?'Try doubling amplitude. What happens to the period and peak speed?':rp?'Use the same spring and amplitude throughout a series. Orange dots show recorded readings.':'Predict the effect of doubling the mass on the shaded area, then test it.'
 $('data').innerHTML='<tr>'+heads[page].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows[page].map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?+v.toPrecision(5):v)+'</td>').join('')+'</tr>').join('')
-$('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(best[0]>0?' · estimated k = '+f(rp?C/best[0]:best[0],2)+' N/m':' · Check your measurements'):'Record two different masses at this k to fit a line.'
+const estimate=best&&best[0]>0?(rp?C/best[0]:best[0]):null
+$('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(estimate!==null?' · estimated k = '+f(estimate,2)+' N/m · '+f(100*Math.abs(estimate-k)/k,2)+'% difference from set k':' · Check your measurements'):'Record two different masses at this k to fit a line.'
 const repeats=$('repeats')
 repeats.hidden=!rp
 if(rp){
