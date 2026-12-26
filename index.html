@@ -27,7 +27,7 @@
 <p class="row"><button class="go" id="record">+ Record reading</button><button id="undo">Undo last</button><button id="csv">↓ CSV</button></p>
 <div style="overflow:auto"><table id="data"></table></div><p id="repeats" aria-live="polite" hidden></p><p id="fit" aria-live="polite"></p></section>
 </div></main>
-<section><h2>Check your understanding</h2><div id="question"></div><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next">Next question →</button></section>
+<section><h2>Check your understanding</h2><div id="question"></div><div id="answers"></div><p id="feedback" aria-live="polite"></p><p id="score" aria-live="polite"></p><button id="next">Next question →</button> <button id="retry" hidden>Retry missed questions</button></section>
 <details><summary>From Hooke’s law to simple harmonic motion</summary>
 <p>Take downwards as positive. At rest, kΔL = mg. Move the mass a further x down and the upward spring force becomes k(ΔL + x). The resultant is mg − k(ΔL + x) = −kx. Dividing by mass gives a = −(k/m)x. Acceleration is proportional to displacement and points towards equilibrium, the defining condition for SHM.</p>
 <p>Comparing with a = −ω²x gives ω = √(k/m) = 2πf. Released from rest at x = A, the mass follows x = A cos(ωt), v = −Aω sin(ωt). At the centre speed peaks at Aω. At either end speed is zero and acceleration magnitude peaks at Aω².</p>
@@ -168,11 +168,39 @@ const quiz=[
 ['The T² against m gradient is 1.58 s²/kg. Estimate k.',['6.3 N/m','1.58 N/m','25 N/m'],2,'4π² divided by 1.58 gives about 25 N/m.'],
 ['The same system moves to weaker gravity. What changes?',['Shorter period','Smaller static extension','Larger stiffness'],1,'Static extension is mg/k. The ideal period depends only on m and k.'],
 ['A spring returns to its original length after nonlinear loading. What does this demonstrate?',['Elastic behaviour','Plastic deformation','Constant stiffness'],0,'Elastic recovery can occur beyond the limit of proportionality.']]
-let q=0
-function ask(){
-let [question,choices,key,why]=quiz[q];$('question').textContent=(q+1)+' / '+quiz.length+'　'+question;$('answers').replaceChildren();$('feedback').textContent=''
-choices.forEach((choice,i)=>{let b=document.createElement('button');b.textContent=choice;b.onclick=()=>{$('feedback').textContent=(i===key?'Correct. ':'Answer — '+choices[key]+'. ')+why};$('answers').append(b)})
+let q=0,round=quiz,missed=[],answered=false,correct=0
+function showScore(){
+$('score').textContent='Correct on first try · '+correct+' / '+round.length
 }
-$('next').onclick=()=>{q=(q+1)%quiz.length;ask()}
+function ask(){
+answered=false
+showScore()
+$('next').textContent=q===round.length-1?'See results':'Next question →'
+let [question,choices,key,why]=round[q];$('question').textContent=(q+1)+' / '+round.length+'　'+question;$('answers').replaceChildren();$('feedback').textContent=''
+choices.forEach((choice,i)=>{let b=document.createElement('button');b.textContent=choice;b.onclick=()=>{
+if(!answered){
+answered=true
+if(i===key)correct++
+else missed.push(round[q])
+showScore()
+}
+$('feedback').textContent=(i===key?'Correct. ':'Answer — '+choices[key]+'. ')+why};$('answers').append(b)})
+}
+function startRound(items){
+round=items;missed=[];q=correct=0
+$('retry').hidden=true
+ask()
+}
+$('retry').onclick=()=>startRound(missed)
+$('next').onclick=()=>{
+if(q===round.length){startRound(quiz);return}
+if(!answered)missed.push(round[q])
+if(++q<round.length){ask();return}
+$('answers').replaceChildren()
+$('question').textContent='Round complete'
+$('feedback').textContent=missed.length?'Missed or skipped · '+missed.length:'All correct on the first try!'
+$('retry').hidden=!missed.length
+$('next').textContent='Restart full quiz'
+}
 ask();mode(0);requestAnimationFrame(animate)
 </script></html>
