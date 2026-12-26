@@ -15,7 +15,7 @@
 <g id="ticks"></g><path d="M16 130H258" stroke="#91aabc" stroke-dasharray="4 5"/><text x="12" y="122" fill="#abc5d6" font-size="13">Unloaded</text>
 <g id="eq"></g><path id="coil" stroke="#69edd3" stroke-width="4" fill="none" stroke-linejoin="round"/>
 <g id="bob" style="cursor:grab"><path d="M150 0H258" stroke="#ffc762" stroke-width="2"/><rect x="104" width="92" height="44" rx="9" fill="url(#gold)"/><text id="weight" x="150" y="28" text-anchor="middle" font-weight="700"></text></g></svg>
-<div class="row" id="transport"><button id="play" class="go"></button><span id="clock"></span><button onclick="restart()">↺ Reset time</button></div></section>
+<div class="row" id="transport"><button id="play" class="go"></button><button id="step" title="Pause and advance a quarter period">Step ¼ cycle</button><span id="clock"></span><button onclick="restart()">↺ Reset time</button></div></section>
 <section><div class="row"><h2>Set up</h2><button onclick="defaults()">Reset settings</button></div>
 <div id="controls"></div><div id="motion"><label>Playback speed<select id="speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select></label></div></section>
 </div><div>
@@ -74,6 +74,7 @@ $('clock').textContent=f(t,2)+' s · '+Math.floor(t/T+1e-8)+' cycles'
 $('play').textContent=run?'Pause':'▶ Play'
 if(page===1)$('cursor').setAttribute('transform','translate('+(68+450*(t%(2*T))/(2*T))+',0)')
 }
+$('step').onclick=()=>{run=false;t+=T/4;frame()}
 $('play').onclick=()=>{run=!run;frame()}
 let last=performance.now()
 function animate(now){if(run){t+=(now-last)/1000*$('speed').value;frame()}last=now;requestAnimationFrame(animate)}
