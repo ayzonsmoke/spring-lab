@@ -25,7 +25,7 @@
 <section id="book"><h2>Lab notebook</h2><p id="method"></p>
 <div id="manual"><label>Measured time for 10 cycles (s)<input id="reading" type="number" min="0.01" max="10000" step=".01" aria-describedby="timingHelp timingError" placeholder="Optional"></label><small id="timingHelp">Leave blank for the model time rounded to 0.01 s.</small><div id="timingError" role="alert"></div></div>
 <p class="row"><button class="go" id="record">+ Record reading</button><button id="undo">Undo last</button><button id="csv">↓ CSV</button></p>
-<div style="overflow:auto"><table id="data"></table></div><p id="fit" aria-live="polite"></p></section>
+<div style="overflow:auto"><table id="data"></table></div><p id="repeats" aria-live="polite" hidden></p><p id="fit" aria-live="polite"></p></section>
 </div></main>
 <section><h2>Check your understanding</h2><div id="question"></div><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="next">Next question →</button></section>
 <details><summary>From Hooke’s law to simple harmonic motion</summary>
@@ -127,6 +127,14 @@ $('explain').textContent=sh?'Down is positive. The vertical marker repeats every
 $('challenge').textContent=sh?'Try doubling amplitude. What happens to the period and peak speed?':rp?'Use the same spring and amplitude throughout a series. Orange dots show recorded readings.':'Predict the effect of doubling the mass on the shaded area, then test it.'
 $('data').innerHTML='<tr>'+heads[page].map(h=>'<th>'+h+'</th>').join('')+'</tr>'+rows[page].map(r=>'<tr>'+r.map(v=>'<td>'+(typeof v==='number'?+v.toPrecision(5):v)+'</td>').join('')+'</tr>').join('')
 $('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(best[0]>0?' · estimated k = '+f(rp?C/best[0]:best[0],2)+' N/m':' · Check your measurements'):'Record two different masses at this k to fit a line.'
+const repeats=$('repeats')
+repeats.hidden=!rp
+if(rp){
+const periods=rows[2].filter(r=>r[0]===k&&r[1]===m&&r[5]==='Entered').map(r=>r[3])
+const n=periods.length
+repeats.textContent=n<2?'Enter at least two measured times at this mass and stiffness to compare repeats.':
+n+' measured repeats at '+Math.round(m*1000)+' g and '+k+' N/m · mean T = '+f(periods.reduce((sum,v)=>sum+v,0)/n,4)+' s · half-range = '+f((Math.max(...periods)-Math.min(...periods))/2,4)+' s'
+}
 $('undo').disabled=$('csv').disabled=!rows[page].length
 }
 function clearTimingError(){
