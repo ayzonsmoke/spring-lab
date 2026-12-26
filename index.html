@@ -23,7 +23,7 @@
 <div id="stats"></div><svg id="graph" viewBox="0 0 540 300" role="img"></svg>
 <b id="formula"></b><p id="explain"></p><aside id="challenge"></aside></section>
 <section id="book"><h2>Lab notebook</h2><p id="method"></p>
-<div id="manual"><label>Measured time for 10 cycles (s)<input id="reading" type="number" min="0" step=".01" placeholder="Optional"></label><small>Leave blank for the model time rounded to 0.01 s.</small></div>
+<div id="manual"><label>Measured time for 10 cycles (s)<input id="reading" type="number" min="0.01" max="10000" step=".01" aria-describedby="timingHelp timingError" placeholder="Optional"></label><small id="timingHelp">Leave blank for the model time rounded to 0.01 s.</small><div id="timingError" role="alert"></div></div>
 <p class="row"><button class="go" id="record">+ Record reading</button><button id="undo">Undo last</button><button id="csv">↓ CSV</button></p>
 <div style="overflow:auto"><table id="data"></table></div><p id="fit" aria-live="polite"></p></section>
 </div></main>
@@ -61,7 +61,7 @@ function restart(){
 t=0;m=$('s0').value/1000;k=+$('s1').value;L=m*9.81/k;w=Math.sqrt(k/m);T=2*pi/w
 $('s2').max=Math.min(50,Math.floor(1000*L));A=$('s2').value/1000
 settings.forEach((s,i)=>$('o'+i).textContent=$('s'+i).value+' '+s[1])
-$('reading').value='';$('weight').textContent=Math.round(m*1000)+' g'
+$('reading').value='';clearTimingError();$('weight').textContent=Math.round(m*1000)+' g'
 $('eq').innerHTML=page?'<path d="M14 '+(130+650*L)+'h244" stroke="#6df7dd" stroke-dasharray="6 4"/><text x="12" y="'+(146+650*L)+'" fill="#6df7dd" font-size="12">Equilibrium</text>':''
 render();frame()
 }
@@ -129,9 +129,20 @@ $('data').innerHTML='<tr>'+heads[page].map(h=>'<th>'+h+'</th>').join('')+'</tr>'
 $('fit').textContent=best?'Gradient '+f(best[0],4)+(rp?' s²/kg':' N/m')+' · intercept '+f(best[1],4)+(rp?' s²':' N')+(best[0]>0?' · estimated k = '+f(rp?C/best[0]:best[0],2)+' N/m':' · Check your measurements'):'Record two different masses at this k to fit a line.'
 $('undo').disabled=$('csv').disabled=!rows[page].length
 }
+function clearTimingError(){
+$('timingError').textContent=''
+$('reading').removeAttribute('aria-invalid')
+}
+$('reading').oninput=clearTimingError
+$('reading').onkeydown=e=>{
+if(e.key==='Enter'&&!e.repeat&&!e.isComposing){e.preventDefault();$('record').click()}
+}
 $('record').onclick=()=>{
+clearTimingError()
 let input=$('reading'),v=Number(input.value||f(10*T,2))
-if(page===2&&(!input.checkValidity()||v<=0||v>1e4)){alert('Enter a positive time up to 10000 s to two decimal places.');return}
+if(page===2&&(!input.checkValidity()||v<=0||v>1e4)){input.setAttribute('aria-invalid','true')
+$('timingError').textContent='Enter 0.01 to 10000 seconds with at most two decimal places.'
+input.focus();return}
 rows[page].push(page?[k,m,v,v/10,(v/10)**2,input.value?'Entered':'Model']:[k,m,L,m*9.81]);input.value='';render()
 }
 $('undo').onclick=()=>{rows[page].pop();render()}
