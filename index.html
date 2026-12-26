@@ -45,6 +45,8 @@ $('controls').insertAdjacentHTML('beforeend','<div id="box'+i+'"><label for="s'+
 $('s'+i).oninput=restart
 })
 function defaults(){settings.forEach((s,i)=>$('s'+i).value=s[5]);$('speed').value=1;restart()}
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)')
+reducedMotion.addEventListener('change',e=>{if(e.matches){run=false;frame()}})
 function mode(i){
 page=i;document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',i===j))
 for(let id of ['motion','transport','box2'])$(id).hidden=!i
@@ -53,7 +55,7 @@ $('trace').hidden=i!==1;$('book').hidden=i===1;$('manual').hidden=i!==2
 $('title').textContent=['Force and extension','Motion over two periods','Period squared against mass'][i]
 $('hint').textContent=i?'Drag the mass down and release · scale in mm':'Change the mass below · extension in mm'
 $('method').textContent=i?'Keep k fixed. Vary total mass and record at least five values. Time ten cycles at 1× or enter your own measurements. The fit uses every repeat at the current k.':'Change the load and record each equilibrium position. The fit uses only readings at the current spring constant.'
-run=i===1;restart()
+run=i===1&&!reducedMotion.matches;restart()
 }
 function restart(){
 t=0;m=$('s0').value/1000;k=+$('s1').value;L=m*9.81/k;w=Math.sqrt(k/m);T=2*pi/w
