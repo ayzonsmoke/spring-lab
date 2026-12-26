@@ -81,7 +81,7 @@ document.onvisibilitychange=()=>{run=false;frame()}
 $('bob').onpointerdown=e=>{if(page){drag=true;run=false;$('rig').setPointerCapture(e.pointerId)}}
 $('rig').onpointermove=e=>{if(drag){let y=new DOMPoint(e.clientX,e.clientY).matrixTransform($('rig').getScreenCTM().inverse()).y;$('s2').value=Math.round((y-130)/.65-L*1000);restart()}}
 $('rig').onlostpointercapture=()=>{if(drag){drag=false;run=true}}
-$('trace').onchange=render
+$('trace').onchange=()=>{render();frame()}
 const heads=[['k (N/m)','m (kg)','ΔL (m)','F (N)'],[],['k (N/m)','m (kg)','10T (s)','T (s)','T² (s²)','Source']]
 function fit(points){
 let n=points.length,mean=i=>points.reduce((s,p)=>s+p[i],0)/n,u=mean(0),v=mean(1),den=points.reduce((s,[x])=>s+(x-u)**2,0)
