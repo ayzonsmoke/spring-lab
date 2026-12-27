@@ -12,7 +12,9 @@ function element() {
     style: {}, value: '', selectedIndex: 0,
     setAttribute(k, v) { this[k] = v },
     removeAttribute(k) { delete this[k] },
-    insertAdjacentHTML() {}, append() {}, replaceChildren() {},
+    insertAdjacentHTML() {},
+    append(...children) { (this.children ??= []).push(...children) },
+    replaceChildren(...children) { this.children = children },
     checkValidity() { return true }
   }
 }
@@ -57,4 +59,13 @@ get('undo').onclick()
 get('undo').onclick()
 assert.match(get('repeats').textContent, /at least two/)
 assert.equal(run('rows[0].length'), 5)
-console.log('Spring model and notebook checks passed')
+// Exercise the uncertainty question through the real quiz controls.
+assert.equal(run('quiz.length'), 10)
+get('next').onclick()
+assert.match(get('question').textContent, /Why time ten/)
+get('answers').children[1].onclick()
+assert.match(get('feedback').textContent, /Answer — It reduces percentage uncertainty/)
+get('answers').children[0].onclick()
+assert.match(get('feedback').textContent, /Correct.*0\.60 s/)
+assert.equal(run('correct'), 0) // Retries do not inflate the first-attempt score.
+console.log('Spring model, notebook and uncertainty quiz checks passed')
