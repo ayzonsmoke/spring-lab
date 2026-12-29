@@ -59,6 +59,22 @@ get('undo').onclick()
 get('undo').onclick()
 assert.match(get('repeats').textContent, /at least two/)
 assert.equal(run('rows[0].length'), 5)
+run('rows[2].length=0')
+get('s0').value=250
+for (const [amp,time] of [[10,'5.60'],[30,'5.80'],[10,'5.64']]) {
+  get('s2').value=amp
+  run('restart()')
+  get('reading').value=time
+  get('record').onclick()
+  if (amp===30) assert.match(get('repeats').textContent,/at least two/)
+}
+assert.equal(run('heads[2][6]'),'Amplitude (mm)')
+assert.equal(run('rows[2].map(r=>r[6]).join()'),'10,30,10')
+assert.match(get('repeats').textContent,/2 measured repeats.*0\.5620 s.*0\.0020 s/)
+get('s0').value=300
+run('restart()')
+get('record').onclick()
+assert.match(get('fit').textContent,/different amplitudes/)
 // Exercise the uncertainty question through the real quiz controls.
 assert.equal(run('quiz.length'), 10)
 get('next').onclick()
